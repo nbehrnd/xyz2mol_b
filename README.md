@@ -13,9 +13,8 @@ functionality became available in RDKit,[^3] and was presented in Greg
 Landrum's blog,[^4] too.
 
 This repository provides a moderator script to provide this
-functionality until RDKit as packaged by DebiChem (for Debian, Ubuntu,
-etc) would catch up (cf. notes in repology[^5]) however can be "handy"
-for a rapid conversion if one forgot the required syntax in RDKit.
+functionality for a rapid conversion if one forgot the required syntax
+in RDKit.
 
 If you get a copy by cloning / downloading a .zip archive from GitHub,
 resolve the dependencies with
@@ -156,8 +155,7 @@ M  END
 
 Note the context of the structures you submit. As one can check with
 file `C9H11.xyz` in the `tests` subfolder, one input file can lead to
-both a .sdf file of a cation (`--charge 1`), and anion (`-c
-  -1`).[^6]
+both a .sdf file of a cation (`--charge 1`), and anion (`-c   -1`).[^5]
 
 [^1]: Kim, Y and Kim, W. Y. Universal Structure Conversion Method for
     Organic Molecules: From Atomic Connectivity to Three-Dimensional
@@ -170,8 +168,6 @@ both a .sdf file of a cation (`--charge 1`), and anion (`-c
 
 [^4]: <https://greglandrum.github.io/rdkit-blog/posts/2022-12-18-introducing-rdDetermineBonds.html>
 
-[^5]: <https://repology.org/project/rdkit/packages>
-
-[^6]: The same Hill formula equally applies to the neutral
+[^5]: The same Hill formula equally applies to the neutral
     2-phenyl-2-propyl radical, PubChem [CID
     140141](https://pubchem.ncbi.nlm.nih.gov/compound/140141).

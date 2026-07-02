@@ -15,9 +15,7 @@
   RDKit,[fn:2] and was presented in Greg Landrum's blog,[fn:3] too.
 
   This repository provides a moderator script to provide this
-  functionality until RDKit as packaged by DebiChem (for Debian,
-  Ubuntu, etc) would catch up (cf. notes in repology[fn:4]) however
-  can be "handy" for a rapid conversion if one forgot the required
+  functionality for a rapid conversion if one forgot the required
   syntax in RDKit.
 
   If you get a copy by cloning / downloading a .zip archive from
