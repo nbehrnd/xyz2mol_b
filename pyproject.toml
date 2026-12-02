@@ -1,98 +1,96 @@
 [build-system]
-requires = ["setuptools>=42"]
 build-backend = "setuptools.build_meta"
+requires = [ "setuptools==84.2.1" ]
 
 # the sequence of entries below follows the example on
 # https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 # as visited on [2025-03-27 Thu]
-
 [project]
-name = "xyz2mol_b"
+name = "xyz2mol-b"
 version = "0.2.1"
-requires-python = ">=3.10"
-authors = [
-    { name="Norwid Behrnd", email="nbehrnd@yahoo.com" }
-]
 description = "recreate a .sdf file from .xyz file with RDKit and xyz2mol"
 readme = "README.md"
-
-license-files = ["LICENSE"]
+keywords = [ "RDKit" ]
 license = "GPL-2.0-only"
-keywords = ["RDKit"]
-
+license-files = [ "LICENSE" ]
+requires-python = ">=3.11"
 # https://pypi.org/classifiers/
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Intended Audience :: Education",
-    "Intended Audience :: End Users/Desktop",
-    "Intended Audience :: Science/Research",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Topic :: File Formats",
-    "Topic :: Scientific/Engineering :: Bio-Informatics",
-    "Topic :: Scientific/Engineering :: Chemistry",
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: File Formats",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Chemistry",
 ]
-dependencies = ["rdkit>=2023.03.2"]
-
+dependencies = [ "rdkit==2026.9.3" ]
+[[project.authors]]
+name = "Norwid Behrnd"
+email = "nbehrnd@yahoo.com"
 [project.optional-dependencies]
 dev = [
-    "black>=26.5.1",
-    "flake8>=7.3.0",
-    "pre-commit>=4.6.0",
-    "pytest>=9.1.1",
+  "pre-commit>=4.7.0",
+  "pytest==9.2.0",
 ]
-
-[dependency-groups]
-dev = [
-    "black>=26.5.1",
-    "flake8>=7.3.0",
-    "pre-commit>=4.6.0",
-    "pytest>=9.1.1",
-]
-
 [project.urls]
 Homepage = "https://github.com/nbehrnd/xyz2mol_b"
-
 [project.scripts]
 xyz2mol_b = "xyz2mol_b.xyz2mol_b:main"
 
-[tool.setuptools.package-data]
-"xyz2mol_b" = ["docs/README.md", "tests/*.xyz"]
-
-[tool.pytest]
-pythonpath = ["src"]
-testpaths = ["tests"]
-filterwarnings = ["ignore::pytest.PytestCacheWarning"]
-markers = [
-    "ethane:  tests on the neutral ethane molecule",
-    "acetate: tests on the acetate anion",
-    "NMe4:    tests on the tetramethylammonium cation",
+[dependency-groups]
+dev = [
+  "pre-commit==4.7.0",
+  "pytest==9.2.0",
 ]
 
-minversion = "9"
-log_level = "INFO"
-strict = true
-addopts = ["-ra"]
+[tool.setuptools.package-data]
+xyz2mol_b = [ "docs/README.md", "tests/*.xyz" ]
 
 [tool.ruff]
-line-length = 90
 target-version = "py313"
-
-[tool.ruff.lint]
-select = ["E", "F", "I"]
-ignore = ["E501"]
-
+line-length = 90
 [tool.ruff.format]
-quote-style = "double"
 indent-style = "space"
+quote-style = "double"
 skip-magic-trailing-comma = false
+[tool.ruff.lint]
+select = [
+  "B", # flake8-bugbear
+  "E", # pycodestyle, errors
+  "F", # pyflakes
+  "I", # isort
+]
+ignore = [
+  "E501", # a line too long
+  "F401", # do not report, nor remove imports which on first sight appear unused
+]
 
 [tool.codespell]
 skip = "*.xyz"
+
+[tool.pyproject-fmt]
+max_supported_python = "3.15"
+table_format = "long"  # default: short
+
+[tool.pytest]
+addopts = [ "-ra" ]
+filterwarnings = [ "ignore::pytest.PytestCacheWarning" ]
+log_level = "INFO"
+markers = [
+  "ethane:  tests on the neutral ethane molecule",
+  "acetate: tests on the acetate anion",
+  "NMe4:    tests on the tetramethylammonium cation",
+]
+minversion = "9"
+pythonpath = [ "src" ]
+strict = true
+testpaths = [ "tests" ]
