@@ -1,5 +1,3 @@
-<a href="https://github.com/psf/black"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
-
 # background
 
 Based on an algorithm by Kim and Kim[^1], Jan Jensen implemented
@@ -17,16 +15,17 @@ functionality for a rapid conversion if one forgot the required syntax
 in RDKit.
 
 If you get a copy by cloning / downloading a .zip archive from GitHub,
-resolve the dependencies with
+resolve the dependencies with either
 
-``` shell
-pip install .
+```shell
+pipx install .
+uv tool install .
 ```
 
-For an easier systemwide deployment, the [release
-page](https://github.com/nbehrnd/xyz2mol_b/releases) provides a platform
-independent Python wheel which in turn resolves dependencies like RDKit
-and numpy from the PyPI.
+to generate your new executable `xyz2mol_b` on the CLI.
+
+The [release page](https://github.com/nbehrnd/xyz2mol_b/releases)
+provides a platform independent Python wheel, too.
 
 # intended use
 
@@ -34,7 +33,7 @@ By default, the submitted structure in the input .xyz file is presumed
 to be balanced and overall neutral (see for instance `ethane.xyz` in
 subfolder `tests`). Call e.g.,
 
-``` shell
+```shell
 $ cat ethane.xyz
 8
 charge 0, ethane
@@ -67,7 +66,6 @@ $ xyz2mol_b ethane.xyz
   7  2  1  0
   8  2  1  0
 M  END
-
 ```
 
 which can be redirected into a permanent record. For input structures
@@ -77,7 +75,7 @@ conversion requires a user assigned overall charge indicated by either
 flag `--charge` (or `-c`). This can be combined freely with the optional
 flag `--x3` to report the structure in the syntax of sdf (V3000)
 
-``` shell
+```shell
 $ xyz2mol_b acetate.xyz -c -1
 
      RDKit          3D
@@ -98,12 +96,11 @@ $ xyz2mol_b acetate.xyz -c -1
   7  2  1  0
 M  CHG  1   7  -1
 M  END
-
 ```
 
 and
 
-``` shell
+```shell
 $ xyz2mol_b NMe4_cation.xyz -c 1 --x3
 
      RDKit          3D
@@ -150,24 +147,21 @@ M  V30 16 1 17 5
 M  V30 END BOND
 M  V30 END CTAB
 M  END
-
 ```
 
 Note the context of the structures you submit. As one can check with
 file `C9H11.xyz` in the `tests` subfolder, one input file can lead to
 both a .sdf file of a cation (`--charge 1`), and anion (`-c   -1`).[^5]
 
-[^1]: Kim, Y and Kim, W. Y. Universal Structure Conversion Method for
-    Organic Molecules: From Atomic Connectivity to Three-Dimensional
-    Geometry. *Bull. Korean Chem. Soc.* **2015**, *36*, 1769-1777, [doi
-    10.1002/bkcs.10334](https://doi.org/10.1002/bkcs.10334).
+\[^1\]: Kim, Y and Kim, W. Y. Universal Structure Conversion Method for
+Organic Molecules: From Atomic Connectivity to Three-Dimensional
+Geometry. *Bull. Korean Chem. Soc.* **2015**, *36*, 1769-1777, [doi
+10.1002/bkcs.10334](https://doi.org/10.1002/bkcs.10334).
 
-[^2]: <https://github.com/jensengroup/xyz2mol>
+\[^5\]: The same Hill formula equally applies to the neutral
+2-phenyl-2-propyl radical, PubChem [CID
+140141](https://pubchem.ncbi.nlm.nih.gov/compound/140141).
 
-[^3]: <https://github.com/jensengroup/xyz2mol/issues/40>
-
-[^4]: <https://greglandrum.github.io/rdkit-blog/posts/2022-12-18-introducing-rdDetermineBonds.html>
-
-[^5]: The same Hill formula equally applies to the neutral
-    2-phenyl-2-propyl radical, PubChem [CID
-    140141](https://pubchem.ncbi.nlm.nih.gov/compound/140141).
+[^2]: https://github.com/jensengroup/xyz2mol
+[^3]: https://github.com/jensengroup/xyz2mol/issues/40
+[^4]: https://greglandrum.github.io/rdkit-blog/posts/2022-12-18-introducing-rdDetermineBonds.html

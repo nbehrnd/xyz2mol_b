@@ -1,9 +1,5 @@
 #+OPTIONS: toc:nil ^:nil
 
-#+begin_export html
-<a href="https://github.com/psf/black"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
-#+end_export
-
 * background
 
   Based on an algorithm by Kim and Kim[fn:Kim], Jan Jensen implemented
@@ -19,15 +15,16 @@
   syntax in RDKit.
 
   If you get a copy by cloning / downloading a .zip archive from
-  GitHub, resolve the dependencies with
+  GitHub, resolve the dependencies with either
 
   #+begin_src shell :results nil :tangle no
-pip install .
+    pipx install .
+    uv tool install .
   #+end_src
 
-  For an easier systemwide deployment, the [[https://github.com/nbehrnd/xyz2mol_b/releases][release page]] provides a
-  platform independent Python wheel which in turn resolves
-  dependencies like RDKit and numpy from the PyPI.
+  to generate your new executable =xyz2mol_b= on the CLI.
+
+  The [[https://github.com/nbehrnd/xyz2mol_b/releases][release page]] provides a platform independent Python wheel, too.
 
 * intended use
 
@@ -68,7 +65,6 @@ pip install .
       7  2  1  0
       8  2  1  0
     M  END
-
   #+end_src
 
   which can be redirected into a permanent record.  For input
@@ -100,7 +96,6 @@ pip install .
       7  2  1  0
     M  CHG  1   7  -1
     M  END
-
   #+end_src
 
   and
@@ -152,7 +147,6 @@ pip install .
     M  V30 END BOND
     M  V30 END CTAB
     M  END
-
   #+end_src
 
   Note the context of the structures you submit.  As one can check
