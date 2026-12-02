@@ -1,6 +1,6 @@
 name: CI_pytest_xyz2mol_b
 
-# name    : pytest.yml
+# name    : ci.yml
 # purpose : regularly run pytest on xyz2mol_b
 # date    : [2025-04-14 Mon]
 
