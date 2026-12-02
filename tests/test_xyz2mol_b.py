@@ -5,8 +5,6 @@
 # name:    test_xyz2mol_b.py
 # author:  nbehrnd@yahoo.com
 # license: GPL v2, 2025
-# date:    [2025-04-14 Mon]
-# edit:    [2025-05-02 Fri]
 
 """pytest script of xyz2mol_b.py
 
