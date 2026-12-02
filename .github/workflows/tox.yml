@@ -34,4 +34,3 @@ jobs:
       - name: Run tox for Python ${{ matrix.python-version }}
         shell: bash
         run: tox -e "py$(echo '${{ matrix.python-version }}' | tr -d .)"
-

@@ -40,6 +40,7 @@ email = "nbehrnd@yahoo.com"
 dev = [
   "pre-commit>=4.7.0",
   "pytest==9.2.0",
+  "ruff==0.17.6",
 ]
 [project.urls]
 Homepage = "https://github.com/nbehrnd/xyz2mol_b"
@@ -50,6 +51,7 @@ xyz2mol_b = "xyz2mol_b.xyz2mol_b:main"
 dev = [
   "pre-commit==4.7.0",
   "pytest==9.2.0",
+  "ruff==0.17.6",
 ]
 
 [tool.setuptools.package-data]
