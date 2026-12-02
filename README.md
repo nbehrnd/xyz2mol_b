@@ -1,3 +1,5 @@
+![Python Version from PEP 621 TOML](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fnbehrnd%2Fxyz2mol_b%2Fmain%2Fpyproject.toml)
+
 # background
 
 Based on an algorithm by Kim and Kim[^1], Jan Jensen implemented
