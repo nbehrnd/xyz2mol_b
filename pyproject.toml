@@ -77,6 +77,16 @@ ignore = [
   "F401", # do not report, nor remove imports which on first sight appear unused
 ]
 
+[tool.repo-review]
+ignore = [
+  "PC140",  # pre-commit type checker (it is checked elsewhere)
+  "RF002",  # additional Ruff target-version
+  "SEC001", # a zizmore check on GHA
+  "PC901",  # custom pre-commit CI update message
+  "PC902",  # custom pre-commit CI autofix message
+  "PC903",  # specified pre-commit CI schedule
+]
+
 [tool.codespell]
 skip = "*.xyz"
 
